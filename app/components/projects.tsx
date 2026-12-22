@@ -58,9 +58,9 @@ const projects: ProjectItem[] = [
   {
     id: "p2shield",
     title: "P2Shield",
-    badge: "1st Place Winner @ Martinovation",
+    badge: "1st Place • Martinovation 2026",
     isHackathonWinner: true,
-    tagline: "Autonomous LLM Privacy Firewall Proxy with Zero-Leak Inspection",
+    tagline: "Client-Side LLM Privacy Firewall & Encrypted Token Vault",
     description:
       "Led the development of P2Shield with Team TechKnights in a 24-hour hackathon, winning 1st place among 52 teams at Martinovation 2026 (₹20,000 prize). P2Shield is an inline privacy proxy that screens prompts before they reach OpenAI or Gemini, detects API credentials and PII using regex and NER, and redacts sensitive data through a cryptographic token vault.",
     tech: [
@@ -73,7 +73,7 @@ const projects: ProjectItem[] = [
     ],
     live: "https://p2shield-theta.vercel.app/",
     github: "https://github.com/Ravindra-builds/P2Shield",
-    icon: <ShieldCheck size={24} className="text-amber-500" />,
+    icon: <ShieldCheck size={22} className="text-amber-700 dark:text-amber-400" />,
   },
   {
     id: "chaibooklm",
@@ -92,7 +92,7 @@ const projects: ProjectItem[] = [
     ],
     live: "https://chai-book-lm-orpin.vercel.app/",
     github: "https://github.com/Ravindra-builds/ChaiBookLM",
-    icon: <BookOpen size={24} className="text-purple-500" />,
+    icon: <BookOpen size={22} className="text-foreground/80" />,
   },
   {
     id: "chatmate",
@@ -111,7 +111,7 @@ const projects: ProjectItem[] = [
     ],
     live: "https://chat-mate-jade-one.vercel.app/",
     github: "https://github.com/Ravindra-builds/Chat-mate",
-    icon: <MessageSquare size={24} className="text-blue-500" />,
+    icon: <MessageSquare size={22} className="text-foreground/80" />,
   },
   {
     id: "convox",
@@ -130,7 +130,7 @@ const projects: ProjectItem[] = [
     ],
     live: "https://convox-60nt.onrender.com",
     github: "https://github.com/Ravindra-builds/ConvoX",
-    icon: <Radio size={24} className="text-emerald-500" />,
+    icon: <Radio size={22} className="text-foreground/80" />,
   },
   {
     id: "mentor-os",
@@ -150,7 +150,7 @@ const projects: ProjectItem[] = [
     ],
     live: "https://persona-chaicode.onrender.com/",
     github: "https://github.com/Ravindra-builds/Persona-ChaiCode",
-    icon: <Workflow size={24} className="text-amber-500" />,
+    icon: <Workflow size={22} className="text-foreground/80" />,
   },
   {
     id: "rentique",
@@ -162,7 +162,7 @@ const projects: ProjectItem[] = [
     tech: ["React.js", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
     live: "https://rentique-6l5t.onrender.com/",
     github: "https://github.com/Ravindra-builds/Rentique",
-    icon: <Home size={24} className="text-indigo-500" />,
+    icon: <Home size={22} className="text-foreground/80" />,
   },
 ];
 
@@ -240,27 +240,23 @@ export default function Projects() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
-          <div className="space-y-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">
-              02 / Work
+          <div className="space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground block">
+              02 — Work
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              Featured{" "}
-              <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 text-[1.12em] inline-block pr-2 mr-2">
-                Projects
-              </span>
-              {" "}&amp; Systems.
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Featured Projects &amp; Systems.
             </h2>
           </div>
 
           {/* Filter Pills & Navigation Controls */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-muted border border-border text-xs font-mono">
+            <div className="flex items-center gap-1 p-1 rounded-full bg-muted border border-border text-xs">
               <button
                 onClick={() => handleFilterChange("all")}
-                className={`px-3 py-1 rounded-full transition-colors ${
+                className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                   filter === "all"
-                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold"
+                    ? "bg-card text-foreground font-medium shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -268,9 +264,9 @@ export default function Projects() {
               </button>
               <button
                 onClick={() => handleFilterChange("ai")}
-                className={`px-3 py-1 rounded-full transition-colors ${
+                className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                   filter === "ai"
-                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold"
+                    ? "bg-card text-foreground font-medium shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -278,9 +274,9 @@ export default function Projects() {
               </button>
               <button
                 onClick={() => handleFilterChange("fullstack")}
-                className={`px-3 py-1 rounded-full transition-colors ${
+                className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                   filter === "fullstack"
-                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold"
+                    ? "bg-card text-foreground font-medium shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -316,15 +312,15 @@ export default function Projects() {
           onScroll={handleScroll}
           className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 scroll-smooth"
         >
-          {filteredProjects.map((project, idx) => (
+          {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className={`w-[88vw] sm:w-[540px] md:w-[640px] shrink-0 snap-center p-6 sm:p-8 rounded-3xl bg-card border flex flex-col justify-between transition-all duration-300 hover:shadow-xl ${
+              className={`w-[88vw] sm:w-[540px] md:w-[640px] shrink-0 snap-center p-6 sm:p-7 rounded-2xl bg-card border flex flex-col justify-between transition-colors duration-200 ${
                 project.isFlagshipProduct
-                  ? "border-2 border-amber-500/50 bg-gradient-to-b from-amber-500/[0.06] via-card to-card shadow-xl shadow-amber-500/5 hover:border-amber-500/70"
+                  ? "border-amber-500/45 hover:border-amber-500/70"
                   : project.isHackathonWinner
-                  ? "border-amber-500/40 hover:border-amber-500/60 bg-gradient-to-b from-amber-500/[0.03] to-card"
-                  : "border-border hover:border-amber-500/30"
+                  ? "border-amber-500/30 hover:border-amber-500/50"
+                  : "border-border hover:border-foreground/20"
               }`}
             >
               <div>
@@ -332,26 +328,26 @@ export default function Projects() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-3">
                     {project.logo ? (
-                      <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-amber-500/40 bg-card shrink-0 p-1 shadow-sm">
+                      <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-border bg-muted/40 shrink-0 p-1">
                         <Image
                           src={project.logo}
                           alt={project.title}
                           fill
-                          sizes="48px"
+                          sizes="44px"
                           className="object-contain p-1"
                         />
                       </div>
                     ) : (
-                      <div className="p-2.5 rounded-xl bg-muted border border-border">
+                      <div className="p-2.5 rounded-xl bg-muted border border-border shrink-0">
                         {project.icon}
                       </div>
                     )}
 
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight group-hover:text-amber-500 transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-muted-foreground font-mono">
+                      <p className="text-xs text-muted-foreground">
                         {project.tagline}
                       </p>
                     </div>
@@ -359,17 +355,15 @@ export default function Projects() {
 
                   {project.badge && (
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium self-start sm:self-center shrink-0 ${
-                        project.isFlagshipProduct
-                          ? "bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40 font-bold"
-                          : project.isHackathonWinner
-                          ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold"
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium self-start sm:self-center shrink-0 ${
+                        project.isFlagshipProduct || project.isHackathonWinner
+                          ? "bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/30"
                           : "bg-muted text-muted-foreground border border-border"
                       }`}
                     >
-                      {project.isFlagshipProduct && <Sparkles size={12} className="text-amber-500" />}
+                      {project.isFlagshipProduct && <Sparkles size={11} className="text-amber-700 dark:text-amber-400" />}
                       {project.isHackathonWinner && !project.isFlagshipProduct && (
-                        <Trophy size={12} className="text-amber-500" />
+                        <Trophy size={11} className="text-amber-700 dark:text-amber-400" />
                       )}
                       <span>{project.badge}</span>
                     </span>
@@ -395,13 +389,13 @@ export default function Projects() {
               </div>
 
               {/* Footer Links: Live on far left, GitHub on far right */}
-              <div className="flex items-center justify-between w-full pt-4 border-t border-border/60 text-xs sm:text-sm font-mono flex-wrap gap-2">
+              <div className="flex items-center justify-between w-full pt-4 border-t border-border/60 text-xs sm:text-sm flex-wrap gap-2">
                 {project.live ? (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-foreground hover:text-amber-500 transition-colors font-medium group/link"
+                    className="inline-flex items-center gap-1 text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors font-medium group/link"
                   >
                     <span>{project.isFlagshipProduct ? "Visit Live Product" : "Visit Live"}</span>
                     <ArrowUpRight size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />

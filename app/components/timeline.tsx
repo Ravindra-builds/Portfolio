@@ -8,7 +8,7 @@ import {
   useSpring,
   MotionValue,
 } from "framer-motion";
-import { Milestone, Sparkles, Layers, Terminal } from "lucide-react";
+import { Sparkles, Layers, Terminal } from "lucide-react";
 
 interface JourneyItem {
   year: string;
@@ -89,50 +89,43 @@ function MilestoneBeacon({
   const scale = useTransform(
     smoothProgress,
     [threshold - 0.08, threshold, threshold + 0.08],
-    [1, 1.25, 1.08]
+    [1, 1.12, 1]
   );
 
   const borderColor = useTransform(
     isReached,
     [0, 1],
-    ["rgba(160, 160, 160, 0.35)", "rgba(245, 158, 11, 1)"]
-  );
-
-  const boxShadow = useTransform(
-    isReached,
-    [0, 1],
-    ["0 0 0px transparent", "0 0 20px rgba(245, 158, 11, 0.6)"]
+    ["rgba(160, 160, 160, 0.35)", "rgba(217, 119, 6, 0.9)"]
   );
 
   const dotBg = useTransform(
     isReached,
     [0, 1],
-    ["rgba(160, 160, 160, 0.35)", "#f59e0b"]
+    ["rgba(160, 160, 160, 0.35)", "#d97706"]
   );
 
-  const dotScale = useTransform(isReached, [0, 1], [0.75, 1.25]);
+  const dotScale = useTransform(isReached, [0, 1], [0.75, 1.1]);
 
   return (
     <motion.div
       style={{
         scale,
         borderColor,
-        boxShadow,
       }}
-      className="absolute left-4 sm:left-6 -translate-x-1/2 top-6 w-6 h-6 rounded-full bg-card border-2 flex items-center justify-center z-20 shrink-0 transition-colors"
+      className="absolute left-4 sm:left-6 -translate-x-1/2 top-6 w-5 h-5 rounded-full bg-card border-2 flex items-center justify-center z-20 shrink-0 transition-colors"
     >
       <motion.span
         style={{
           backgroundColor: dotBg,
           scale: dotScale,
         }}
-        className="w-2.5 h-2.5 rounded-full"
+        className="w-2 h-2 rounded-full"
       />
     </motion.div>
   );
 }
 
-// Stage card with scroll-linked golden accenting
+// Stage card with scroll-linked subtle border highlight
 function StageCard({
   stage,
   index,
@@ -152,33 +145,26 @@ function StageCard({
   const cardBorder = useTransform(
     isReached,
     [0, 1],
-    ["rgba(160, 160, 160, 0.2)", "rgba(245, 158, 11, 0.45)"]
-  );
-
-  const cardShadow = useTransform(
-    isReached,
-    [0, 1],
-    ["0 1px 3px rgba(0,0,0,0.02)", "0 8px 30px rgba(245, 158, 11, 0.08)"]
+    ["rgba(160, 160, 160, 0.2)", "rgba(217, 119, 6, 0.4)"]
   );
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.1 }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
       className="w-full pl-10 sm:pl-14"
     >
       <motion.div
         style={{
           borderColor: cardBorder,
-          boxShadow: cardShadow,
         }}
-        className="p-6 sm:p-7 rounded-3xl bg-card border transition-all duration-300 hover:shadow-xl"
+        className="p-6 sm:p-7 rounded-2xl bg-card border transition-colors duration-200"
       >
         {/* Year & Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30">
+          <span className="text-xs font-mono font-semibold text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/12 border border-amber-500/25">
             {stage.year} • {stage.stageNumber}
           </span>
           <span className="text-[11px] font-mono text-muted-foreground">
@@ -190,14 +176,14 @@ function StageCard({
           <span>{stage.title}</span>
         </h3>
 
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
           {stage.summary}
         </p>
 
-        <ul className="space-y-1.5 text-xs text-foreground/80 font-mono">
+        <ul className="space-y-1.5 text-sm text-foreground/85">
           {stage.highlights.map((h, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <span className="text-amber-500 font-bold select-none">•</span>
+            <li key={i} className="flex items-start gap-2.5">
+              <span className="text-amber-700 dark:text-amber-400 font-bold select-none">•</span>
               <span>{h}</span>
             </li>
           ))}
@@ -215,14 +201,12 @@ export default function Timeline() {
     offset: ["start 70%", "end 75%"],
   });
 
-  // Fluid spring physics for moving golden beam
+  // Fluid spring physics for scroll progress line
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 260,
     damping: 32,
     restDelta: 0.001,
   });
-
-  const laserPos = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section
@@ -231,40 +215,30 @@ export default function Timeline() {
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Section Header */}
-        <div className="space-y-4 mb-16 text-left">
-          <span className="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">
-            04 / Trajectory
+        <div className="space-y-3 mb-14 text-left">
+          <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground block">
+            04 — Trajectory
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            The Engineering{" "}
-            <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 text-[1.12em] inline-block pr-2">
-              Trajectory
-            </span>
-            .
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+            Engineering Journey.
           </h2>
-          <p className="text-base text-muted-foreground leading-relaxed max-w-xl">
-            From learning the fundamentals to building products, leading teams,
-            and shipping AI-powered solutions.
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+            From learning computer science fundamentals to building products, leading teams,
+            and shipping AI-powered applications.
           </p>
         </div>
 
-        {/* Timeline Container with Moving Golden Scroll Spine */}
+        {/* Timeline Container with Crisp Scroll Spine */}
         <div ref={containerRef} className="relative">
           {/* Vertical Spine Wrapper (runs from top circle to bottom circle) */}
-          <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-6 bottom-6 w-0.5 pointer-events-none">
+          <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-6 bottom-6 w-px pointer-events-none">
             {/* Background static neutral spine */}
-            <div className="w-full h-full bg-border/60" />
+            <div className="w-full h-full bg-border" />
 
-            {/* Dynamic Moving Golden Beam (drawn progressively down with scroll) */}
+            {/* Clean Progress Fill */}
             <motion.div
               style={{ scaleY: smoothProgress, originY: 0 }}
-              className="absolute inset-0 w-full bg-gradient-to-b from-amber-500 via-amber-400 to-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.7)] z-10"
-            />
-
-            {/* Glowing Golden Laser Head traveling at the leading edge of the scroll */}
-            <motion.div
-              style={{ top: laserPos }}
-              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-white dark:border-background shadow-[0_0_16px_#f59e0b,0_0_8px_#fbbf24] z-20 pointer-events-none"
+              className="absolute inset-0 w-full bg-amber-600/80 dark:bg-amber-400/80 z-10"
             />
           </div>
 

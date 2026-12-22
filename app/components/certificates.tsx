@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Trophy,
   ExternalLink,
   Maximize2,
   X,
-  ChevronLeft,
-  ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -79,8 +77,6 @@ const certificates: CertificateItem[] = [
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -96,144 +92,75 @@ export default function Certificates() {
     };
   }, [selectedCert]);
 
-  const handleScroll = () => {
-    if (!trackRef.current) return;
-    const container = trackRef.current;
-    const scrollLeft = container.scrollLeft;
-    const firstCard = container.children[0] as HTMLElement;
-    if (!firstCard) return;
-
-    const cardWidth = firstCard.offsetWidth + 24;
-    const index = Math.round(scrollLeft / cardWidth);
-    const clamped = Math.min(Math.max(0, index), certificates.length - 1);
-    if (clamped !== activeIndex) {
-      setActiveIndex(clamped);
-    }
-  };
-
-  const scrollToIndex = (index: number) => {
-    if (!trackRef.current) return;
-    const container = trackRef.current;
-    const card = container.children[index] as HTMLElement;
-    if (card) {
-      const containerLeft = container.getBoundingClientRect().left;
-      const cardLeft = card.getBoundingClientRect().left;
-      const targetScroll =
-        container.scrollLeft +
-        (cardLeft - containerLeft) -
-        (container.clientWidth - card.offsetWidth) / 2;
-      container.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
-      setActiveIndex(index);
-    }
-  };
-
-  const scrollPrev = () => {
-    scrollToIndex(Math.max(0, activeIndex - 1));
-  };
-
-  const scrollNext = () => {
-    scrollToIndex(Math.min(certificates.length - 1, activeIndex + 1));
-  };
-
   return (
-    <section id="achievements" className="py-20 md:py-28 border-t border-border/50 overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8">
+    <section id="achievements" className="py-20 md:py-28 border-t border-border/50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
-          <div className="space-y-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">
-              03 / Recognition
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              Verified{" "}
-              <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 text-[1.12em] inline-block pr-2 mr-2">
-                Honors
-              </span>
-              {" "}&amp; Certifications.
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
-              Competitive hackathon achievements, verified technical credentials, and professional development milestones.
-            </p>
-          </div>
-
-          {/* Prev / Next Arrows */}
-          <div className="hidden sm:flex items-center gap-1.5 self-end">
-            <button
-              onClick={scrollPrev}
-              disabled={activeIndex === 0}
-              aria-label="Previous certificate"
-              className="p-2 rounded-full border border-border bg-card hover:bg-muted text-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              onClick={scrollNext}
-              disabled={activeIndex === certificates.length - 1}
-              aria-label="Next certificate"
-              className="p-2 rounded-full border border-border bg-card hover:bg-muted text-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
+        <div className="space-y-3 mb-10">
+          <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground block">
+            03 — Recognition
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+            Honors &amp; Certifications.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+            Competitive hackathon achievements, verified technical credentials, and professional development milestones.
+          </p>
         </div>
 
-        {/* Horizontal Scroll Track */}
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 scroll-smooth"
-        >
+        {/* Clean Vertical Stack */}
+        <div className="space-y-4">
           {certificates.map((cert) => (
             <div
               key={cert.id}
-              className={`w-[88vw] sm:w-[580px] md:w-[720px] shrink-0 snap-center p-5 sm:p-7 rounded-3xl bg-card border flex flex-col md:flex-row items-start md:items-stretch gap-6 transition-all duration-300 hover:shadow-xl ${
+              className={`p-5 sm:p-6 rounded-2xl bg-card border flex flex-col md:flex-row items-start md:items-stretch gap-5 transition-colors duration-200 ${
                 cert.isWinner
-                  ? "border-amber-500/40 bg-gradient-to-r from-amber-500/[0.04] via-card to-card hover:border-amber-500/60"
-                  : "border-border hover:border-border/80"
+                  ? "border-amber-500/40 hover:border-amber-500/60"
+                  : "border-border hover:border-foreground/20"
               }`}
             >
               {/* Image Preview on Left */}
               <div
                 onClick={() => setSelectedCert(cert)}
-                className="relative w-full md:w-72 h-48 sm:h-52 md:h-auto rounded-2xl overflow-hidden cursor-pointer bg-muted border border-border group/img shrink-0"
+                className="relative w-full md:w-64 h-44 md:h-auto rounded-xl overflow-hidden cursor-pointer bg-muted border border-border group/img shrink-0"
               >
                 <Image
                   src={cert.image}
                   alt={cert.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 320px"
+                  sizes="(max-width: 768px) 100vw, 256px"
                   className="object-cover group-hover/img:scale-103 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-mono gap-1.5">
+                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium gap-1.5">
                   <Maximize2 size={14} />
-                  <span>Expand Certificate</span>
+                  <span>View Certificate</span>
                 </div>
               </div>
 
               {/* Details on Right */}
-              <div className="flex-1 flex flex-col justify-between py-1">
+              <div className="flex-1 flex flex-col justify-between py-0.5">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-mono text-muted-foreground">
                       {cert.issuer} • {cert.date}
                     </span>
                     {cert.isWinner ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30">
-                        <Trophy size={12} className="text-amber-500" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/12 border border-amber-500/30">
+                        <Trophy size={11} className="text-amber-700 dark:text-amber-400" />
                         {cert.prize}
                       </span>
                     ) : (
-                      <span className="text-xs font-mono text-muted-foreground px-2 py-0.5 rounded-full bg-muted border border-border">
+                      <span className="text-[11px] font-mono text-muted-foreground px-2.5 py-0.5 rounded-full bg-muted border border-border">
                         {cert.badge}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2">
+                  <h3 className="text-lg font-bold text-foreground mb-1.5">
                     {cert.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {cert.description}
                   </p>
                 </div>
@@ -245,7 +172,7 @@ export default function Certificates() {
                       href={cert.project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-foreground hover:text-amber-500 transition-colors font-mono font-medium"
+                      className="inline-flex items-center gap-1 text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
                     >
                       <span>Live Product</span>
                       <ArrowUpRight size={13} />
@@ -256,7 +183,7 @@ export default function Certificates() {
                       href={cert.project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors font-mono"
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
                     >
                       <FaGithub size={13} />
                       <span>{cert.project.name} Repository</span>
@@ -267,7 +194,7 @@ export default function Certificates() {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-foreground hover:text-amber-500 transition-colors font-mono"
+                      className="inline-flex items-center gap-1.5 text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
                     >
                       <span>Verify Credential</span>
                       <ExternalLink size={12} />
@@ -277,51 +204,6 @@ export default function Certificates() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Dotted Visual Scroll Indicator & Navigation Bar */}
-        <div className="flex items-center justify-between pt-6 mt-4">
-          <span className="text-xs font-mono text-muted-foreground">
-            0{activeIndex + 1} / 0{certificates.length} Credentials
-          </span>
-
-          {/* Interactive Dotted Track */}
-          <div className="flex items-center gap-2">
-            {certificates.map((c, i) => (
-              <button
-                key={c.id}
-                onClick={() => scrollToIndex(i)}
-                aria-label={`Go to certificate ${i + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  i === activeIndex
-                    ? "w-7 sm:w-9 h-2 bg-amber-500 shadow-sm shadow-amber-500/40"
-                    : "w-2 h-2 bg-border hover:bg-muted-foreground/50"
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="flex sm:hidden items-center gap-1">
-            <button
-              onClick={scrollPrev}
-              disabled={activeIndex === 0}
-              aria-label="Previous certificate"
-              className="p-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <ChevronLeft size={14} />
-            </button>
-            <button
-              onClick={scrollNext}
-              disabled={activeIndex === certificates.length - 1}
-              aria-label="Next certificate"
-              className="p-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              <ChevronRight size={14} />
-            </button>
-          </div>
-          <span className="hidden sm:inline-block text-xs font-mono text-muted-foreground">
-            Click dots to jump to credential
-          </span>
         </div>
       </div>
 

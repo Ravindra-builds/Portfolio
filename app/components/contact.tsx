@@ -18,24 +18,20 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 md:py-28 border-t border-border/50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
-        <div className="space-y-4 mb-12">
-          <span className="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">
-            07 / Contact
+        <div className="space-y-3 mb-12">
+          <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground block">
+            08 — Contact
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-            Let&apos;s build something{" "}
-            <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 text-[1.12em] inline-block pr-2 mr-2">
-              extraordinary
-            </span>
-            {" "}together.
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+            Let&apos;s work together.
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
-            I am currently open to full-time software engineering roles, AI system contracts, and technical collaborations.
+            Open to full-time software engineering roles, AI product contracts, and technical collaborations.
           </p>
         </div>
 
         {/* Contact Plinth Card */}
-        <div className="p-5 sm:p-10 rounded-3xl bg-card border border-border hover:border-amber-500/30 transition-all space-y-8 shadow-sm">
+        <div className="p-5 sm:p-8 rounded-2xl bg-card border border-border hover:border-foreground/20 transition-colors space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-1 min-w-0">
               <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
@@ -43,7 +39,7 @@ export default function Contact() {
               </span>
               <a
                 href={`mailto:${email}`}
-                className="text-[13px] xs:text-base sm:text-xl md:text-2xl font-bold font-mono text-foreground hover:text-amber-500 transition-colors block truncate sm:overflow-visible"
+                className="text-[13px] xs:text-base sm:text-xl md:text-2xl font-bold font-mono text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors block truncate sm:overflow-visible"
                 title={email}
               >
                 {email}
@@ -56,14 +52,14 @@ export default function Contact() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href={`mailto:${email}`}
-                className="px-6 py-3 rounded-full bg-foreground text-background text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
+                className="px-6 py-2.5 rounded-full bg-foreground text-background text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
               >
                 Send Email
               </a>
 
               <button
                 onClick={handleCopy}
-                className="px-5 py-3 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-medium transition-colors font-mono"
+                className="px-5 py-2.5 rounded-full border border-border bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-medium transition-colors cursor-pointer"
               >
                 {copied ? "Copied!" : "Copy Address"}
               </button>
@@ -71,9 +67,9 @@ export default function Contact() {
           </div>
 
           <div className="pt-6 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for Hire • Notice: Immediate</span>
+            <div className="shrink-0">
+              <span className="text-emerald-700 dark:text-emerald-400 font-medium">Available for Hire</span>
+              <span> • Notice: Immediate</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-4">

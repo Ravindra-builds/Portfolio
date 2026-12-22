@@ -27,7 +27,7 @@ export default function Footer() {
               />
             </div>
             <div>
-              <div className="font-bold text-base tracking-tight bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 dark:from-amber-300 dark:via-amber-400 dark:to-amber-200 bg-clip-text text-transparent flex items-center gap-2">
+              <div className="font-semibold text-base tracking-tight text-foreground flex items-center gap-2">
                 <span>Ravindra Yadav</span>
               </div>
               <p className="text-xs text-muted-foreground font-mono">
@@ -36,10 +36,12 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span>Available for engineering roles</span>
-          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-border bg-card hover:bg-muted text-foreground transition-colors self-start sm:self-auto"
+          >
+            <span>Get in touch</span>
+          </a>
         </div>
 
         {/* 3-4 Main Section Shortcuts in One Single Clean Row */}
@@ -139,21 +141,17 @@ export default function Footer() {
             <defs>
               {/* Dark mode: warm amber stroke at top, removing opacity slowly and smoothly toward the bottom */}
               <linearGradient id="wm-stroke-dark-desktop" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.75" />
-                <stop offset="25%" stopColor="#f59e0b" stopOpacity="0.55" />
-                <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.32" />
-                <stop offset="75%" stopColor="#f59e0b" stopOpacity="0.12" />
-                <stop offset="90%" stopColor="#f59e0b" stopOpacity="0.04" />
+                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.38" />
+                <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.22" />
+                <stop offset="70%" stopColor="#f59e0b" stopOpacity="0.08" />
                 <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
               </linearGradient>
 
-              {/* Light mode: warm terracotta/amber stroke at top, removing opacity slowly */}
+              {/* Light mode: subtle warm stroke fading smoothly */}
               <linearGradient id="wm-stroke-light-desktop" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ea580c" stopOpacity="0.65" />
-                <stop offset="25%" stopColor="#d97706" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#d97706" stopOpacity="0.25" />
-                <stop offset="75%" stopColor="#d97706" stopOpacity="0.09" />
-                <stop offset="90%" stopColor="#d97706" stopOpacity="0.03" />
+                <stop offset="0%" stopColor="#b45309" stopOpacity="0.28" />
+                <stop offset="35%" stopColor="#d97706" stopOpacity="0.16" />
+                <stop offset="70%" stopColor="#d97706" stopOpacity="0.05" />
                 <stop offset="100%" stopColor="#d97706" stopOpacity="0.0" />
               </linearGradient>
             </defs>
@@ -206,21 +204,17 @@ export default function Footer() {
             <defs>
               {/* Dark mode mobile: slowly remove opacity toward the bottom */}
               <linearGradient id="wm-stroke-dark-mobile" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.75" />
-                <stop offset="25%" stopColor="#f59e0b" stopOpacity="0.55" />
-                <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.32" />
-                <stop offset="75%" stopColor="#f59e0b" stopOpacity="0.12" />
-                <stop offset="90%" stopColor="#f59e0b" stopOpacity="0.04" />
+                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.38" />
+                <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.22" />
+                <stop offset="70%" stopColor="#f59e0b" stopOpacity="0.08" />
                 <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
               </linearGradient>
 
               {/* Light mode mobile: slowly remove opacity toward the bottom */}
               <linearGradient id="wm-stroke-light-mobile" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ea580c" stopOpacity="0.65" />
-                <stop offset="25%" stopColor="#d97706" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#d97706" stopOpacity="0.25" />
-                <stop offset="75%" stopColor="#d97706" stopOpacity="0.09" />
-                <stop offset="90%" stopColor="#d97706" stopOpacity="0.03" />
+                <stop offset="0%" stopColor="#b45309" stopOpacity="0.28" />
+                <stop offset="35%" stopColor="#d97706" stopOpacity="0.16" />
+                <stop offset="70%" stopColor="#d97706" stopOpacity="0.05" />
                 <stop offset="100%" stopColor="#d97706" stopOpacity="0.0" />
               </linearGradient>
             </defs>

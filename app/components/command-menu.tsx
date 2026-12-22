@@ -131,7 +131,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
       {
         section: "Navigation",
         id: "nav-contact",
-        title: "Contact & Direct Ingestion",
+        title: "Contact & Direct Inquiry",
         category: "Jump to section",
         icon: <Mail size={16} className="text-amber-500" />,
         action: () => {

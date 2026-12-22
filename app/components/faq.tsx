@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, Sparkles, HelpCircle, ArrowUpRight } from "lucide-react";
+import { ChevronDown, HelpCircle, ArrowUpRight } from "lucide-react";
 
 export interface FAQItem {
   id: string;
@@ -66,40 +66,36 @@ export default function FAQ() {
     <section id="faq" className="py-20 md:py-28 border-t border-border/50 relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
         {/* Section Header */}
-        <div className="space-y-4 mb-12">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/25">
-              06 / Quick Answers
+        <div className="space-y-3 mb-12">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+              07 — FAQ
             </span>
             <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-              <HelpCircle size={13} className="text-amber-500" />
-              Recruiter &amp; Client FAQ
+              <HelpCircle size={12} className="text-muted-foreground" />
+              Recruiter &amp; Client Details
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Frequently Answered{" "}
-            <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 text-[1.12em] inline-block pr-2 mr-2">
-              Questions
-            </span>
-            {" "}&amp; Hiring Details.
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+            Frequently Asked Questions.
           </h2>
 
-          <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-            Key details for technical recruiters, engineering leaders, and prospective freelance clients evaluating my systems, experience, and availability.
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
+            Key details for technical recruiters, engineering leaders, and prospective freelance clients evaluating my work and availability.
           </p>
         </div>
 
         {/* FAQ Accordion List */}
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => {
             const isOpen = openId === faq.id;
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-card border-amber-500/40 shadow-xs"
+                    ? "bg-card border-amber-500/40"
                     : "bg-card/70 border-border/80 hover:border-border hover:bg-card"
                 }`}
               >
@@ -110,17 +106,17 @@ export default function FAQ() {
                   className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
                 >
                   <div className="flex items-start gap-3 sm:gap-4">
-                    <span className="text-xs font-mono text-amber-500 font-semibold mt-0.5 shrink-0 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
+                    <span className="text-xs font-mono text-amber-700 dark:text-amber-400 font-semibold mt-0.5 shrink-0 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
                       0{idx + 1}
                     </span>
-                    <span className="text-sm sm:text-base font-semibold text-foreground group-hover:text-amber-500 transition-colors">
+                    <span className="text-sm sm:text-base font-semibold text-foreground">
                       {faq.question}
                     </span>
                   </div>
 
                   <span
-                    className={`p-1.5 rounded-full border border-border/80 text-muted-foreground shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 bg-amber-500/10 text-amber-500 border-amber-500/30" : "bg-muted"
+                    className={`p-1.5 rounded-full border border-border/80 text-muted-foreground shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30" : "bg-muted"
                     }`}
                   >
                     <ChevronDown size={15} />
@@ -131,7 +127,7 @@ export default function FAQ() {
                   <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm text-muted-foreground leading-relaxed pl-12 sm:pl-16 border-t border-border/40 mt-1">
                     <p className="pt-3">{faq.answer}</p>
                     <div className="mt-3 flex items-center gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
                         {faq.category}
                       </span>
                     </div>
@@ -143,19 +139,19 @@ export default function FAQ() {
         </div>
 
         {/* Action Prompt */}
-        <div className="mt-8 p-6 rounded-3xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-8 p-6 rounded-2xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h4 className="text-sm font-mono font-bold text-foreground">
-              Have a custom project, contract, or full-time opening?
+            <h4 className="text-sm font-semibold text-foreground">
+              Have a project, contract, or full-time opening?
             </h4>
             <p className="text-xs text-muted-foreground">
-              I reply to all direct engineering inquiries within 12 to 24 hours.
+              I reply to engineering inquiries within 12 to 24 hours.
             </p>
           </div>
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 text-stone-950 font-mono text-xs font-bold hover:bg-amber-400 transition-colors shrink-0 shadow-xs shadow-amber-500/20"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity shrink-0"
           >
             <span>Get in Touch</span>
             <ArrowUpRight size={14} />

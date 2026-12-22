@@ -18,9 +18,9 @@ export function ModeToggle() {
     return (
       <button
         aria-label="Toggle theme"
-        className="w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 dark:border-gray-800 text-gray-500 opacity-60"
+        className="w-8 h-8 rounded-full flex items-center justify-center border border-border text-muted-foreground opacity-60"
       >
-        <Sun className="h-4 w-4" />
+        <Sun className="h-3.5 w-3.5" />
       </button>
     );
   }
@@ -31,12 +31,12 @@ export function ModeToggle() {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      className="relative w-9 h-9 rounded-full flex items-center justify-center border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-all hover:scale-105 active:scale-95 shadow-sm"
+      className="relative w-8 h-8 rounded-full flex items-center justify-center border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-amber-400 rotate-0 transition-transform duration-300" />
+        <Sun className="h-3.5 w-3.5 text-amber-400" />
       ) : (
-        <Moon className="h-4 w-4 text-indigo-600 rotate-0 transition-transform duration-300" />
+        <Moon className="h-3.5 w-3.5 text-foreground" />
       )}
       <span className="sr-only">Toggle theme</span>
     </button>

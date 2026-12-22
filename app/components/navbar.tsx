@@ -8,20 +8,17 @@ import {
   X,
   FileText,
   Search,
-  ArrowUpRight,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { ModeToggle } from "./mode-toggle";
 import { CommandMenu } from "./command-menu";
 import { ResumeModal } from "./resume-modal";
 
 const navLinks = [
-  { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
   { name: "Honors", href: "#achievements" },
-  { name: "Journey", href: "#journey" },
   { name: "Stack", href: "#stack" },
-  { name: "Blog", href: "#blog" },
+  { name: "Writing", href: "#blog" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -33,6 +30,14 @@ export default function Navbar() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
+    const handleToggleCommand = () => {
+      setIsCommandOpen((prev) => !prev);
+    };
+    window.addEventListener("toggle-command-menu", handleToggleCommand);
+    return () => window.removeEventListener("toggle-command-menu", handleToggleCommand);
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 30) {
         setIsScrolled(true);
@@ -41,7 +46,7 @@ export default function Navbar() {
       }
 
       // Update active section based on scroll position
-      const sections = ["about", "projects", "achievements", "journey", "stack", "blog", "contact"];
+      const sections = ["about", "projects", "achievements", "journey", "stack", "blog", "faq", "contact"];
       const scrollPosition = window.scrollY + 220;
 
       for (const section of sections) {
@@ -63,26 +68,26 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Dynamic Floating & Morphing Navigation Header */}
+      {/* Clean Top Header -> Floating Pill on Scroll */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 flex justify-center transition-all duration-300 ease-out pointer-events-none ${
-          isScrolled ? "pt-2.5 sm:pt-3.5" : "pt-5 sm:pt-7"
+          isScrolled ? "pt-2.5 sm:pt-3.5" : "pt-3 sm:pt-4"
         }`}
       >
         <nav
           className={`pointer-events-auto transition-all duration-300 ease-out flex items-center justify-between w-[95%] sm:w-[92%] max-w-5xl ${
             isScrolled
-              ? "px-4 sm:px-6 py-2.5 rounded-full bg-background/90 dark:bg-[#0E0F12]/90 backdrop-blur-xl border border-border shadow-lg shadow-black/5 dark:shadow-black/30"
-              : "px-5 sm:px-7 py-3.5 rounded-2xl bg-background/60 dark:bg-[#0E0F12]/60 backdrop-blur-md border border-border/50"
+              ? "px-4 sm:px-5 py-2 rounded-full bg-background/90 dark:bg-[#0E0F12]/90 backdrop-blur-xl border border-border shadow-md shadow-black/5 dark:shadow-black/30"
+              : "px-2 sm:px-4 py-2.5 rounded-full bg-transparent border border-transparent"
           }`}
           aria-label="Main Navigation"
         >
-          {/* Brand Mark: Custom Gold RY Monogram */}
+          {/* Brand Mark */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 group mr-3 sm:mr-6 shrink-0 select-none"
+            className="flex items-center gap-2.5 group mr-4 shrink-0 select-none"
           >
-            <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+            <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
               <Image
                 src="/ry-logo.png"
                 alt="Ravindra Yadav Logo"
@@ -92,7 +97,7 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <span className="font-bold text-sm tracking-tight bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 dark:from-amber-300 dark:via-amber-400 dark:to-amber-200 bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+            <span className="font-semibold text-sm tracking-tight text-foreground group-hover:opacity-80 transition-opacity">
               Ravindra Yadav
             </span>
           </a>
@@ -105,10 +110,10 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                     isActive
-                      ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold border border-amber-500/30"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                   }`}
                 >
                   {link.name}
@@ -117,24 +122,27 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Right Actions: Resume Preview Modal Trigger & Theme */}
-          <div className="flex items-center gap-2 ml-auto sm:ml-4">
+          {/* Right Actions: Resume, Command Palette (⌘K), Theme */}
+          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-4">
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-colors font-mono"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-foreground bg-card hover:bg-muted border border-border transition-colors cursor-pointer"
               title="Read official resume"
             >
-              <FileText size={13} className="text-amber-500" />
+              <FileText size={13} className="text-amber-700 dark:text-amber-400" />
               <span>Resume</span>
             </button>
 
             <button
               onClick={() => setIsCommandOpen(true)}
-              className="p-2 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-muted-foreground hover:text-foreground rounded-full border border-border/70 bg-card/60 hover:bg-muted transition-colors cursor-pointer"
               aria-label="Open command palette"
-              title="Search (⌘K)"
+              title="Search & quick jump (⌘K)"
             >
-              <Search size={15} />
+              <Search size={13} />
+              <kbd className="hidden sm:inline text-[10px] font-mono text-muted-foreground">
+                ⌘K
+              </kbd>
             </button>
 
             <ModeToggle />
@@ -167,7 +175,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors font-mono"
+                  className="px-3 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                 >
                   {link.name}
                 </a>
@@ -180,7 +188,7 @@ export default function Navbar() {
                   setIsMobileMenuOpen(false);
                   setIsResumeOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-500 font-mono"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 cursor-pointer"
               >
                 <FileText size={13} />
                 <span>Read Resume</span>

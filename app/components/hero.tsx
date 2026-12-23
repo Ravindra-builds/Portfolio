@@ -172,7 +172,7 @@ export default function Hero() {
             </button>
           </div>
 
-          {/* Social Links & 3D Experience Link */}
+          {/* Social Links & Glass Edition Link */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 text-muted-foreground border-t border-border/50">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a

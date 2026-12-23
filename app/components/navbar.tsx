@@ -87,7 +87,7 @@ export default function Navbar() {
           {/* Brand Mark */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 group mr-4 shrink-0 select-none"
+            className="flex items-center gap-2 sm:gap-2.5 group mr-2 sm:mr-4 shrink-0 select-none"
           >
             <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
               <Image
@@ -99,7 +99,7 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <span className="font-semibold text-sm tracking-tight text-foreground group-hover:opacity-80 transition-opacity">
+            <span className="font-semibold text-xs sm:text-sm tracking-tight text-foreground whitespace-nowrap group-hover:opacity-80 transition-opacity">
               Ravindra Yadav
             </span>
           </a>
@@ -125,13 +125,13 @@ export default function Navbar() {
           </div>
 
           {/* Right Actions: Glass Mode, Resume, Command Palette (⌘K), Theme */}
-          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-4">
+          <div className="flex items-center gap-1 sm:gap-2 ml-auto sm:ml-4 shrink-0">
             <Link
               href="/glass"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-foreground bg-card hover:bg-muted border border-border transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-foreground bg-card hover:bg-muted border border-border transition-colors"
               title="Explore interactive Glassmorphism edition"
             >
-              <Sparkles size={13} className="text-amber-700 dark:text-amber-400" />
+              <Sparkles size={12} className="sm:w-[13px] sm:h-[13px] text-amber-700 dark:text-amber-400 shrink-0" />
               <span>Glass</span>
             </Link>
 
@@ -146,7 +146,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setIsCommandOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-muted-foreground hover:text-foreground rounded-full border border-border/70 bg-card/60 hover:bg-muted transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-muted-foreground hover:text-foreground rounded-full border border-border/70 bg-card/60 hover:bg-muted transition-colors cursor-pointer"
               aria-label="Open command palette"
               title="Search & quick jump (⌘K)"
             >
@@ -161,7 +161,7 @@ export default function Navbar() {
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 md:hidden text-muted-foreground hover:text-foreground rounded-full"
+              className="p-1.5 sm:p-2 md:hidden text-muted-foreground hover:text-foreground rounded-full"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}

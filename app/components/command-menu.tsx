@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import {
   Search,
   ExternalLink,
@@ -16,6 +17,7 @@ import {
   User,
   Compass,
   Trophy,
+  Sparkles,
   X,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -26,6 +28,7 @@ interface CommandMenuProps {
 }
 
 export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -141,6 +144,17 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
       },
       {
         section: "Actions",
+        id: "act-glass-view",
+        title: "Explore Optical Glass Edition (/glass)",
+        category: "Experience",
+        icon: <Sparkles size={16} className="text-amber-500" />,
+        action: () => {
+          router.push("/glass");
+          onClose();
+        },
+      },
+      {
+        section: "Actions",
         id: "act-copy-email",
         title: copied ? "Copied Email!" : "Copy Email Address",
         category: "Action",
@@ -206,7 +220,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
         },
       },
     ];
-  }, [copied, handleCopyEmail, onClose, setTheme, theme]);
+  }, [copied, handleCopyEmail, onClose, router, setTheme, theme]);
 
   const filteredItems = useMemo(() => {
     if (!query.trim()) return items;

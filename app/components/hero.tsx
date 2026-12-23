@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -171,44 +172,55 @@ export default function Hero() {
             </button>
           </div>
 
-          {/* Social Links Row */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 text-muted-foreground border-t border-border/50">
-            <a
-              href="https://github.com/Ravindra-builds"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
+          {/* Social Links & 3D Experience Link */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 text-muted-foreground border-t border-border/50">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href="https://github.com/Ravindra-builds"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
+              >
+                <FaGithub size={14} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ravindra-yadav-778498390/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
+              >
+                <FaLinkedin size={14} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://x.com/YadavRavin7292"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
+              >
+                <FaTwitter size={14} />
+                <span>X / Twitter</span>
+              </a>
+              <a
+                href="https://rvindra.hashnode.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
+              >
+                <SiHashnode size={12} />
+                <span>Hashnode</span>
+              </a>
+            </div>
+
+            <Link
+              href="/glass"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
             >
-              <FaGithub size={14} />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ravindra-yadav-778498390/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
-            >
-              <FaLinkedin size={14} />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://x.com/YadavRavin7292"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
-            >
-              <FaTwitter size={14} />
-              <span>X / Twitter</span>
-            </a>
-            <a
-              href="https://rvindra.hashnode.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors flex items-center gap-1.5 text-xs font-medium"
-            >
-              <SiHashnode size={12} />
-              <span>Hashnode</span>
-            </a>
+              <Sparkles size={13} className="text-amber-700 dark:text-amber-400" />
+              <span>Glass Edition</span>
+              <ArrowUpRight size={13} />
+            </Link>
           </div>
         </div>
       </div>

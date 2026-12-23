@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -8,6 +9,7 @@ import {
   X,
   FileText,
   Search,
+  Sparkles,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { ModeToggle } from "./mode-toggle";
@@ -122,8 +124,17 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Right Actions: Resume, Command Palette (⌘K), Theme */}
+          {/* Right Actions: Glass Mode, Resume, Command Palette (⌘K), Theme */}
           <div className="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-4">
+            <Link
+              href="/glass"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-foreground bg-card hover:bg-muted border border-border transition-colors"
+              title="Explore interactive Glassmorphism edition"
+            >
+              <Sparkles size={13} className="text-amber-700 dark:text-amber-400" />
+              <span>Glass</span>
+            </Link>
+
             <button
               onClick={() => setIsResumeOpen(true)}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-foreground bg-card hover:bg-muted border border-border transition-colors cursor-pointer"
@@ -183,16 +194,26 @@ export default function Navbar() {
             </div>
 
             <div className="pt-3 border-t border-border flex items-center justify-between">
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  setIsResumeOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 cursor-pointer"
-              >
-                <FileText size={13} />
-                <span>Read Resume</span>
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsResumeOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 cursor-pointer"
+                >
+                  <FileText size={13} />
+                  <span>Read Resume</span>
+                </button>
+                <Link
+                  href="/glass"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-amber-700 dark:hover:text-amber-400"
+                >
+                  <Sparkles size={13} className="text-amber-700 dark:text-amber-400" />
+                  <span>Glass View</span>
+                </Link>
+              </div>
 
               <div className="flex items-center gap-3 text-muted-foreground">
                 <a

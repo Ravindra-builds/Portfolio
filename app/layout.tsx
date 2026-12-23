@@ -155,15 +155,19 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: "Ravindra Yadav",
+      alternateName: ["Ravindra-builds", "YadavRavin7292","rvindra"],
       givenName: "Ravindra",
       familyName: "Yadav",
       gender: "https://schema.org/Male",
       url: siteUrl,
+      mainEntityOfPage: { "@id": `${siteUrl}/#profilepage` },
       image: `${siteUrl}/ravindra-img.png`,
       jobTitle: "AI & Full-Stack Systems Engineer",
       description:
-        "Software engineer and product builder specializing in Generative AI architectures, autonomous multi-agent workflows, production RAG pipelines, Mem0 memory, and high-concurrency full-stack web applications. Founder of SkillFarm (skillfarm.in).",
+        "Ravindra Yadav is a software engineer and product builder specializing in Generative AI architectures, autonomous multi-agent workflows, production RAG pipelines, Mem0 memory, and high-concurrency full-stack web applications. Founder of SkillFarm (skillfarm.in).",
       email: "mailto:yadavravindra7292@gmail.com",
+      knowsLanguage: ["English", "Hindi"],
+      founder: { "@id": `${siteUrl}/#skillfarm-org` },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Ranchi",
@@ -234,6 +238,13 @@ const jsonLd = {
       ],
     },
     {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#skillfarm-org`,
+      name: "SkillFarm",
+      url: "https://skillfarm.in",
+      founder: { "@id": `${siteUrl}/#person` },
+    },
+    {
       "@type": "SoftwareApplication",
       name: "SkillFarm",
       url: "https://skillfarm.in",
@@ -255,6 +266,36 @@ const jsonLd = {
         { "@id": `${siteUrl}/#person` },
         { "@type": "Organization", name: "Team TechKnights" },
       ],
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "ChaiBookLM",
+      url: "https://chai-book-lm-orpin.vercel.app/",
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Web",
+      description:
+        "Contextual document research assistant using Qdrant Vector Database HNSW retrieval, semantic chunking, and Cloudflare R2 object storage.",
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "ChatMate",
+      url: "https://chat-mate-jade-one.vercel.app/",
+      applicationCategory: "CommunicationApplication",
+      operatingSystem: "Web",
+      description:
+        "Multi-model AI chat platform built with Next.js 16 and React 19 featuring SSE token streaming, tool calling, OpenAI/Gemini routing, and conversation branching.",
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "ConvoX",
+      url: "https://convox-60nt.onrender.com",
+      applicationCategory: "CommunicationApplication",
+      operatingSystem: "Web",
+      description:
+        "Distributed full-duplex real-time messaging platform powered by Socket.IO, Redis Pub/Sub horizontal scaling, MongoDB, and Docker.",
+      author: { "@id": `${siteUrl}/#person` },
     },
     {
       "@type": "FAQPage",
@@ -289,7 +330,7 @@ const jsonLd = {
           name: "What did you build at Martinovation 2026?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "As Team Lead, I led the development of P2Shield with Team TechKnights to win 1st place among 52 teams at Martinovation 2026. P2Shield is a client-side LLM privacy firewall that detects sensitive information in prompts using pattern-based detection, replaces it with context-preserving synthetic surrogates, and uses an AES-256-GCM encrypted token vault for secure mapping and bidirectional unmasking. It integrates with browser-based AI chats to help protect sensitive data before prompts reach external models.",
+            text: "As Team Lead, I led Team TechKnights in building P2Shield, which won 1st place among 52 teams at Martinovation 2026. P2Shield is a client-side LLM privacy firewall that identifies sensitive information in prompts, replaces it with context-preserving synthetic surrogates, and uses an AES-256-GCM-encrypted token vault for secure token mapping and bidirectional unmasking. It integrates with browser-based AI chats to help protect sensitive data before prompts reach external models.",
           },
         },
         {
@@ -297,7 +338,7 @@ const jsonLd = {
           name: "What distinguishes your AI projects from simple API wrappers?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "I focus on building complete workflows around AI capabilities rather than just connecting an API. For example, ChaiBookLM combines document and web content ingestion with chunking, embeddings, Qdrant vector retrieval, query rewriting, and source citations. ChatMate adds streaming, tool calling, and conversation branching, while SkillFarm uses specialized mentor routing and personalized learning context. I focus on making the underlying application useful, not just adding an AI chat interface.",
+            text: "I focus on building complete workflows around AI capabilities rather than just connecting an API. For example, ChaiBookLM combines document and web content ingestion with chunking, embeddings, Qdrant vector retrieval, query rewriting, and source citations. ChatMate adds streaming, tool calling, and conversation branching, while SkillFarm uses specialized mentor routing and personalized learning context. The goal is to build useful workflows around AI capabilities, rather than simply adding another chat interface.",
           },
         },
         {

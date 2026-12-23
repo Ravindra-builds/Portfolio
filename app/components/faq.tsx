@@ -123,16 +123,20 @@ export default function FAQ() {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm text-muted-foreground leading-relaxed pl-12 sm:pl-16 border-t border-border/40 mt-1">
-                    <p className="pt-3">{faq.answer}</p>
-                    <div className="mt-3 flex items-center gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
-                        {faq.category}
-                      </span>
-                    </div>
+                <div
+                  className={
+                    isOpen
+                      ? "px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm text-muted-foreground leading-relaxed pl-12 sm:pl-16 border-t border-border/40 mt-1"
+                      : "hidden"
+                  }
+                >
+                  <p className="pt-3">{faq.answer}</p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                      {faq.category}
+                    </span>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

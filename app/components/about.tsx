@@ -17,7 +17,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           <div className="md:col-span-8 space-y-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
             <p>
-              I&apos;m a software developer focused on <strong className="text-foreground font-semibold">Generative AI systems and full-stack web engineering</strong>. I work on turning complex product requirements into reliable, well-structured software.
+              I&apos;m <strong className="text-foreground font-semibold">Ravindra Yadav</strong>, a software developer focused on <strong className="text-foreground font-semibold">Generative AI systems and full-stack web engineering</strong>. I work on turning complex product requirements into reliable, well-structured software.
             </p>
             <p>
               Over the past two years, I progressed from fundamental computer science concepts (C/C++, Operating Systems, and networking protocols) to building production applications with <strong className="text-foreground font-semibold">React 19, Next.js 16, Node.js, and PostgreSQL</strong>.

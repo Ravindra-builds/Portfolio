@@ -4,13 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "framer-motion";
-import {
   ArrowLeft,
   ArrowUpRight,
   ArrowDown,
@@ -19,6 +12,7 @@ import {
   Copy,
   Download,
   Layers,
+  Mail,
   Maximize2,
   ShieldCheck,
   Trophy,
@@ -60,40 +54,31 @@ const SECTION_LINKS = [
 
 export default function GlassExperience() {
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [scrollRatio, setScrollRatio] = useState(0);
   const [activeSection, setActiveSection] = useState(0);
   const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "fullstack">("all");
   const [selectedCert, setSelectedCert] = useState<CertificateData | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Realistic weighted scroll inertia driven by native scroll velocity
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    damping: 42,
-    stiffness: 260,
-    mass: 0.9,
-  });
-  const opticalSkew = useTransform(smoothVelocity, [-1800, 1800], [-1.35, 1.35]);
-
+  // Zero-reflow IntersectionObserver for active section nav indicator
   useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setScrollRatio(Math.min(1, Math.max(0, window.scrollY / max)));
-
-      const mid = window.scrollY + window.innerHeight * 0.42;
-      SECTION_LINKS.forEach((sec, idx) => {
-        const el = document.getElementById(sec.id);
-        if (el && mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
-          setActiveSection(idx);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = SECTION_LINKS.findIndex((s) => s.id === entry.target.id);
+            if (idx !== -1) setActiveSection(idx);
+          }
         }
-      });
-    };
+      },
+      { rootMargin: "-40% 0px -45% 0px", threshold: 0 }
+    );
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    SECTION_LINKS.forEach((sec) => {
+      const el = document.getElementById(sec.id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -121,16 +106,16 @@ export default function GlassExperience() {
 
   return (
     <div className="min-h-screen text-[#f1f3f6] relative selection:bg-amber-500/30">
-      {/* Live Refracted Caustic Light Canvas Moving Behind Glass */}
-      <OpticalBackdrop scrollProgress={scrollRatio} />
+      {/* Self-driven Refracted Caustic Light Canvas (zero React scroll re-renders) */}
+      <OpticalBackdrop />
 
       {/* Top Glass Navigation Bar with Sound Mute Toggle */}
       <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3 pointer-events-none">
         <div
-          className="max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 py-2 rounded-full backdrop-blur-2xl bg-white/[0.06] border border-white/20 pointer-events-auto"
+          className="max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 py-2 rounded-full backdrop-blur-md sm:backdrop-blur-2xl bg-[#0b0e15]/80 sm:bg-white/[0.06] border border-white/20 pointer-events-auto"
           style={{
             boxShadow:
-              "inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 40px rgba(0,0,0,0.45)",
+              "inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 32px rgba(0,0,0,0.45)",
           }}
         >
           <div className="flex items-center gap-2.5">
@@ -169,7 +154,7 @@ export default function GlassExperience() {
               onClick={() => setSoundEnabled((prev) => !prev)}
               aria-label={soundEnabled ? "Mute glass audio" : "Enable glass audio"}
               title={soundEnabled ? "Sound On (Click to Mute)" : "Muted (Click to Enable)"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-mono transition-colors cursor-pointer touch-manipulation ${
                 soundEnabled
                   ? "bg-amber-500/15 border-amber-400/35 text-amber-200"
                   : "bg-white/5 border-white/15 text-zinc-400 hover:text-white"
@@ -191,8 +176,7 @@ export default function GlassExperience() {
         </div>
       </header>
 
-      {/* Weighted Optical Scroll Inertia Wrapper */}
-      <motion.main style={{ skewY: opticalSkew }} className="relative z-10 origin-center">
+      <main className="relative z-10">
         {/* ======================================================
             01. HERO: REFRACTIVE CRYSTAL PORTRAIT LENS
            ====================================================== */}
@@ -203,7 +187,7 @@ export default function GlassExperience() {
           <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Editorial Copy */}
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full backdrop-blur-md bg-white/[0.06] border border-white/20 text-[11px] font-mono text-emerald-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full sm:backdrop-blur-md bg-white/[0.07] border border-white/20 text-[11px] font-mono text-emerald-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                 <span>Ravindra Yadav • Ranchi, India (Remote Worldwide)</span>
               </div>
@@ -218,8 +202,8 @@ export default function GlassExperience() {
 
               <p className="text-sm sm:text-base text-zinc-300/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Founder of <strong className="text-white">SkillFarm</strong> &amp; 1st-place
-                winner at Martinovation 2026. Click any glass pane once to stress it—double-click
-                to shatter the surface and inspect the architecture underneath.
+                winner at Martinovation 2026. Tap any glass pane once to stress it—tap again
+                or double-click to shatter the surface and inspect the architecture underneath.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
@@ -234,7 +218,7 @@ export default function GlassExperience() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full backdrop-blur-xl bg-white/[0.07] border border-white/20 hover:bg-white/[0.12] text-xs sm:text-sm font-mono text-zinc-100 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full sm:backdrop-blur-xl bg-white/[0.08] border border-white/20 hover:bg-white/[0.14] text-xs sm:text-sm font-mono text-zinc-100 transition-colors cursor-pointer touch-manipulation"
                 >
                   {copiedEmail ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                   <span>{copiedEmail ? "Copied!" : PORTFOLIO_EMAIL}</span>
@@ -247,7 +231,7 @@ export default function GlassExperience() {
               <ShatterGlassPane
                 soundEnabled={soundEnabled}
                 frostLevel="crystal"
-                hintText="Double-click portrait lens to inspect telemetry"
+                hintText="Tap portrait lens to crack & inspect"
                 className="min-h-[370px]"
                 surface={
                   <div className="flex flex-col items-center text-center gap-4 my-auto py-2">
@@ -314,7 +298,7 @@ export default function GlassExperience() {
                 </h2>
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-full backdrop-blur-xl bg-white/[0.06] border border-white/15 text-xs self-start sm:self-end">
+              <div className="flex items-center gap-1 p-1 rounded-full sm:backdrop-blur-xl bg-white/[0.06] border border-white/15 text-xs self-start sm:self-end">
                 {(["all", "ai", "fullstack"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -322,7 +306,7 @@ export default function GlassExperience() {
                       setProjectFilter(tab);
                       playStressTap(soundEnabled);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full font-medium transition-colors cursor-pointer touch-manipulation ${
                       projectFilter === tab
                         ? "bg-white text-[#07080c] font-semibold"
                         : "text-zinc-300 hover:text-white"
@@ -349,8 +333,8 @@ export default function GlassExperience() {
                     accentColor={project.accentColor}
                     hintText={
                       isPrivacyGlass
-                        ? "Polarized Privacy Glass — double-click to unmask"
-                        : "Double-click glass to reveal pipeline"
+                        ? "Privacy Glass — tap twice to unmask"
+                        : "Tap glass to reveal pipeline"
                     }
                     className="min-h-[340px]"
                     surface={
@@ -466,7 +450,7 @@ export default function GlassExperience() {
                   key={cert.id}
                   soundEnabled={soundEnabled}
                   frostLevel="heavy"
-                  hintText="Sealed glass case — double-click to unseal"
+                  hintText="Sealed glass case — tap twice to unseal"
                   className="min-h-[340px]"
                   surface={
                     <div className="space-y-3 my-auto">
@@ -479,7 +463,7 @@ export default function GlassExperience() {
                           className="object-cover blur-[2px] opacity-80 scale-103"
                         />
                         <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/15 flex items-center justify-center">
-                          <span className="px-3 py-1 rounded-full backdrop-blur-md bg-black/50 border border-white/25 text-[11px] font-mono text-white">
+                          <span className="px-3 py-1 rounded-full bg-black/60 border border-white/25 text-[11px] font-mono text-white">
                             TEMPERED CASE
                           </span>
                         </div>
@@ -558,7 +542,7 @@ export default function GlassExperience() {
                     key={stage.year}
                     soundEnabled={soundEnabled}
                     frostLevel={frost}
-                    hintText={`Opacity: ${frost.toUpperCase()} • Double-click`}
+                    hintText={`Opacity: ${frost.toUpperCase()} • Tap twice`}
                     className="min-h-[290px]"
                     surface={
                       <div className="space-y-3">
@@ -639,78 +623,122 @@ export default function GlassExperience() {
            ====================================================== */}
         <section id="contact-glass" className="py-24 px-4 sm:px-6">
           <div className="max-w-2xl mx-auto">
-            <div
-              className="p-8 sm:p-10 rounded-3xl backdrop-blur-2xl bg-white/[0.05] border border-white/20 text-center space-y-6"
-              style={{
-                boxShadow:
-                  "inset 0 1px 0 rgba(255,255,255,0.34), 0 24px 64px rgba(0,0,0,0.5)",
-              }}
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono text-amber-200">
-                <Radio size={13} />
-                <span>DIRECT TRANSMISSION</span>
-              </div>
+            <ShatterGlassPane
+              soundEnabled={soundEnabled}
+              frostLevel="heavy"
+              hintText="Signal Plate — tap glass to reveal transmission specs"
+              className="min-h-[300px]"
+              surface={
+                <div className="text-center space-y-6 py-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono text-amber-200">
+                    <Radio size={13} />
+                    <span>DIRECT TRANSMISSION</span>
+                  </div>
 
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
-                Let&apos;s build together.
-              </h2>
+                  <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
+                    Let&apos;s build together.
+                  </h2>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#07080c] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedEmail ? "Copied!" : PORTFOLIO_EMAIL}</span>
-                </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#07080c] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copiedEmail ? "Copied!" : PORTFOLIO_EMAIL}</span>
+                    </button>
 
-                <Link
-                  href="/"
-                  className="px-6 py-3 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-xs sm:text-sm font-medium text-white transition-colors"
-                >
-                  &larr; Classic Portfolio (/)
-                </Link>
-              </div>
+                    <Link
+                      href="/"
+                      className="px-6 py-3 rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-xs sm:text-sm font-medium text-white transition-colors"
+                    >
+                      &larr; Classic Portfolio (/)
+                    </Link>
+                  </div>
 
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-300">
-                <a
-                  href="https://github.com/Ravindra-builds"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white inline-flex items-center gap-1.5"
-                >
-                  <FaGithub size={15} /> GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/ravindra-yadav-778498390/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white inline-flex items-center gap-1.5"
-                >
-                  <FaLinkedin size={15} /> LinkedIn
-                </a>
-                <a
-                  href="https://x.com/YadavRavin7292"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white inline-flex items-center gap-1.5"
-                >
-                  <FaTwitter size={15} /> X
-                </a>
-                <a
-                  href="https://rvindra.hashnode.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white inline-flex items-center gap-1.5"
-                >
-                  <SiHashnode size={13} /> Hashnode
-                </a>
-              </div>
-            </div>
+                  <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-300">
+                    <a
+                      href="https://github.com/Ravindra-builds"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5"
+                    >
+                      <FaGithub size={15} /> GitHub
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/ravindra-yadav-778498390/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5"
+                    >
+                      <FaLinkedin size={15} /> LinkedIn
+                    </a>
+                    <a
+                      href="https://x.com/YadavRavin7292"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5"
+                    >
+                      <FaTwitter size={15} /> X
+                    </a>
+                    <a
+                      href="https://rvindra.hashnode.dev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white inline-flex items-center gap-1.5"
+                    >
+                      <SiHashnode size={13} /> Hashnode
+                    </a>
+                  </div>
+                </div>
+              }
+              revealed={
+                <div className="space-y-4 font-mono text-xs">
+                  <div className="text-amber-400 uppercase tracking-widest text-[10.5px]">
+                    SIGNAL HANDSHAKE • CHANNELS UNSEALED
+                  </div>
+                  <div className="space-y-2.5 text-zinc-300">
+                    <div className="flex justify-between gap-2 border-b border-white/10 pb-2">
+                      <span className="text-zinc-500">DIRECT MAIL</span>
+                      <span className="text-white truncate">{PORTFOLIO_EMAIL}</span>
+                    </div>
+                    <div className="flex justify-between gap-2 border-b border-white/10 pb-2">
+                      <span className="text-zinc-500">RESPONSE SLA</span>
+                      <span className="text-emerald-300">12–24 Hours (IST)</span>
+                    </div>
+                    <div className="flex justify-between gap-2 border-b border-white/10 pb-2">
+                      <span className="text-zinc-500">ENGAGEMENT</span>
+                      <span className="text-white">Full-Time • AI Contracts</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-zinc-500">BASE</span>
+                      <span className="text-amber-300">Ranchi, India • Remote</span>
+                    </div>
+                  </div>
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${PORTFOLIO_EMAIL}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#07080c] text-xs font-semibold hover:opacity-90 transition-opacity"
+                    >
+                      <Mail size={13} />
+                      <span>Open Mail App</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 bg-white/[0.08] hover:bg-white/[0.14] text-xs text-white transition-colors cursor-pointer"
+                    >
+                      {copiedEmail ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                      <span>{copiedEmail ? "Email Copied" : "Copy Address"}</span>
+                    </button>
+                  </div>
+                </div>
+              }
+            />
           </div>
         </section>
-      </motion.main>
+      </main>
 
       {/* Full-Screen Certificate Zoom Modal */}
       {selectedCert && (

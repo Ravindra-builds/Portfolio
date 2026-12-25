@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import {
   SiReact,
   SiNextdotjs,
@@ -29,53 +28,103 @@ import { FaJava } from "react-icons/fa6";
 import { VscOpenai } from "react-icons/vsc";
 import { Sparkles, Cpu, Network, Database, ShieldCheck } from "lucide-react";
 import { playStressTap } from "../utils/glass-audio";
+import { ShatterGlassPane, type FrostLevel } from "./shatter-glass-pane";
 
 type GlassCat = "All" | "Basics & CS" | "Full-Stack" | "AI & Cloud";
 
 interface PrismTile {
   name: string;
-  cat: Exclude<GlassCat, "All">;
   icon: React.ReactNode;
 }
 
-const PRISM_TILES: PrismTile[] = [
-  { name: "C", cat: "Basics & CS", icon: <SiC size={21} className="text-slate-200" /> },
-  { name: "C++", cat: "Basics & CS", icon: <SiCplusplus size={21} className="text-[#659AD2]" /> },
-  { name: "Java", cat: "Basics & CS", icon: <FaJava size={21} className="text-[#f87171]" /> },
-  { name: "Python", cat: "Basics & CS", icon: <SiPython size={21} className="text-[#60a5fa]" /> },
-  { name: "JavaScript", cat: "Basics & CS", icon: <SiJavascript size={20} className="text-[#F7DF1E]" /> },
-  { name: "TypeScript", cat: "Basics & CS", icon: <SiTypescript size={21} className="text-[#38bdf8]" /> },
-  { name: "OS & HLD", cat: "Basics & CS", icon: <Cpu size={21} className="text-amber-300" /> },
-  { name: "Networks", cat: "Basics & CS", icon: <Network size={21} className="text-cyan-300" /> },
+interface PrismDeck {
+  id: Exclude<GlassCat, "All">;
+  subtitle: string;
+  frostLevel: FrostLevel;
+  accentColor: string;
+  tiles: PrismTile[];
+  architectureLine: string;
+  productionProof: string[];
+}
 
-  { name: "React 19", cat: "Full-Stack", icon: <SiReact size={22} className="text-[#61DAFB]" /> },
-  { name: "Next.js 16", cat: "Full-Stack", icon: <SiNextdotjs size={21} className="text-white" /> },
-  { name: "Tailwind v4", cat: "Full-Stack", icon: <SiTailwindcss size={22} className="text-[#38BDF8]" /> },
-  { name: "Node.js", cat: "Full-Stack", icon: <SiNodedotjs size={22} className="text-[#68A063]" /> },
-  { name: "Express.js", cat: "Full-Stack", icon: <SiExpress size={21} className="text-zinc-200" /> },
-  { name: "Socket.IO", cat: "Full-Stack", icon: <SiSocketdotio size={21} className="text-white" /> },
-  { name: "JWT & Sec", cat: "Full-Stack", icon: <ShieldCheck size={21} className="text-emerald-300" /> },
-
-  { name: "PostgreSQL", cat: "AI & Cloud", icon: <SiPostgresql size={22} className="text-[#60a5fa]" /> },
-  { name: "Drizzle ORM", cat: "AI & Cloud", icon: <SiDrizzle size={21} className="text-[#C5F74F]" /> },
-  { name: "MongoDB", cat: "AI & Cloud", icon: <SiMongodb size={22} className="text-[#47A248]" /> },
-  { name: "Redis", cat: "AI & Cloud", icon: <SiRedis size={22} className="text-[#f87171]" /> },
-  { name: "Upstash", cat: "AI & Cloud", icon: <SiUpstash size={21} className="text-[#00E599]" /> },
-  { name: "Docker", cat: "AI & Cloud", icon: <SiDocker size={22} className="text-[#38bdf8]" /> },
-  { name: "R2 Cloud", cat: "AI & Cloud", icon: <SiCloudflare size={22} className="text-[#F38020]" /> },
-  { name: "OpenAI", cat: "AI & Cloud", icon: <VscOpenai size={23} className="text-emerald-300" /> },
-  { name: "Gemini API", cat: "AI & Cloud", icon: <Sparkles size={21} className="text-blue-300" /> },
-  { name: "RAG / Mem0", cat: "AI & Cloud", icon: <Database size={21} className="text-violet-300" /> },
-  { name: "Vercel AI", cat: "AI & Cloud", icon: <SiVercel size={19} className="text-white" /> },
-  { name: "ML Basics", cat: "AI & Cloud", icon: <SiScikitlearn size={22} className="text-[#F7931E]" /> },
-  { name: "Git", cat: "AI & Cloud", icon: <SiGit size={21} className="text-[#F05032]" /> },
+const PRISM_DECKS: PrismDeck[] = [
+  {
+    id: "Basics & CS",
+    subtitle: "Languages & Systems Core",
+    frostLevel: "crystal",
+    accentColor: "#e89a3c",
+    tiles: [
+      { name: "C", icon: <SiC size={19} className="text-slate-200" /> },
+      { name: "C++", icon: <SiCplusplus size={19} className="text-[#659AD2]" /> },
+      { name: "Java", icon: <FaJava size={19} className="text-[#f87171]" /> },
+      { name: "Python", icon: <SiPython size={19} className="text-[#60a5fa]" /> },
+      { name: "JavaScript", icon: <SiJavascript size={18} className="text-[#F7DF1E]" /> },
+      { name: "TypeScript", icon: <SiTypescript size={19} className="text-[#38bdf8]" /> },
+      { name: "OS & HLD", icon: <Cpu size={19} className="text-amber-300" /> },
+      { name: "Networks", icon: <Network size={19} className="text-cyan-300" /> },
+    ],
+    architectureLine: "First-Principles Systems & Concurrency",
+    productionProof: [
+      "Low-level memory models, pointers & DSA foundations in C/C++",
+      "Process scheduling, thread safety, DBMS indexing & ACID guarantees",
+      "TCP/IP, HTTP/3, DNS & WebSocket transport layers under HLD scale",
+    ],
+  },
+  {
+    id: "Full-Stack",
+    subtitle: "Interfaces, APIs & Real-Time",
+    frostLevel: "medium",
+    accentColor: "#38bdf8",
+    tiles: [
+      { name: "React 19", icon: <SiReact size={20} className="text-[#61DAFB]" /> },
+      { name: "Next.js 16", icon: <SiNextdotjs size={19} className="text-white" /> },
+      { name: "Tailwind v4", icon: <SiTailwindcss size={20} className="text-[#38BDF8]" /> },
+      { name: "Node.js", icon: <SiNodedotjs size={20} className="text-[#68A063]" /> },
+      { name: "Express.js", icon: <SiExpress size={19} className="text-zinc-200" /> },
+      { name: "Socket.IO", icon: <SiSocketdotio size={19} className="text-white" /> },
+      { name: "JWT & Sec", icon: <ShieldCheck size={19} className="text-emerald-300" /> },
+    ],
+    architectureLine: "App Router RSC -> Node MVC -> Duplex Sockets",
+    productionProof: [
+      "Streaming React 19 UI + TypeScript contracts across client/server",
+      "ConvoX full-duplex WebSockets synced via Redis Pub/Sub clusters",
+      "P2Shield AES-256-GCM vault & JWT / Upstash throttling guards",
+    ],
+  },
+  {
+    id: "AI & Cloud",
+    subtitle: "GenAI, Vector Data & Infra",
+    frostLevel: "heavy",
+    accentColor: "#a78bfa",
+    tiles: [
+      { name: "OpenAI", icon: <VscOpenai size={20} className="text-emerald-300" /> },
+      { name: "Gemini API", icon: <Sparkles size={19} className="text-blue-300" /> },
+      { name: "RAG / Mem0", icon: <Database size={19} className="text-violet-300" /> },
+      { name: "Vercel AI", icon: <SiVercel size={17} className="text-white" /> },
+      { name: "ML Basics", icon: <SiScikitlearn size={20} className="text-[#F7931E]" /> },
+      { name: "PostgreSQL", icon: <SiPostgresql size={20} className="text-[#60a5fa]" /> },
+      { name: "Drizzle ORM", icon: <SiDrizzle size={19} className="text-[#C5F74F]" /> },
+      { name: "MongoDB", icon: <SiMongodb size={20} className="text-[#47A248]" /> },
+      { name: "Redis", icon: <SiRedis size={20} className="text-[#f87171]" /> },
+      { name: "Upstash", icon: <SiUpstash size={19} className="text-[#00E599]" /> },
+      { name: "Docker", icon: <SiDocker size={20} className="text-[#38bdf8]" /> },
+      { name: "R2 Cloud", icon: <SiCloudflare size={20} className="text-[#F38020]" /> },
+      { name: "Git", icon: <SiGit size={19} className="text-[#F05032]" /> },
+    ],
+    architectureLine: "Supervisor Agents -> Vector Retrieval -> Typed DB",
+    productionProof: [
+      "SkillFarm: 6 specialized mentors + Mem0 persistent user memory",
+      "ChaiBookLM: Qdrant HNSW vector search + Cloudflare R2 storage",
+      "ChatMate: Vercel AI SDK multi-LLM routing & SSE tree branching",
+    ],
+  },
 ];
 
 export function GlassSkills({ soundEnabled }: { soundEnabled: boolean }) {
   const [cat, setCat] = useState<GlassCat>("All");
 
-  const visible =
-    cat === "All" ? PRISM_TILES : PRISM_TILES.filter((t) => t.cat === cat);
+  const visibleDecks =
+    cat === "All" ? PRISM_DECKS : PRISM_DECKS.filter((d) => d.id === cat);
 
   return (
     <div className="space-y-6">
@@ -88,10 +137,10 @@ export function GlassSkills({ soundEnabled }: { soundEnabled: boolean }) {
               setCat(tab);
               playStressTap(soundEnabled);
             }}
-            className={`px-4 py-1.5 rounded-full text-xs font-medium backdrop-blur-md transition-all cursor-pointer border ${
+            className={`px-4 py-1.5 rounded-full text-xs font-medium sm:backdrop-blur-md transition-colors cursor-pointer touch-manipulation border ${
               cat === tab
                 ? "bg-white text-[#07080c] border-white font-semibold"
-                : "bg-white/[0.05] border-white/15 text-zinc-300 hover:bg-white/[0.1]"
+                : "bg-white/[0.06] border-white/15 text-zinc-300 hover:bg-white/[0.12]"
             }`}
           >
             {tab}
@@ -99,30 +148,80 @@ export function GlassSkills({ soundEnabled }: { soundEnabled: boolean }) {
         ))}
       </div>
 
-      {/* Beveled Optical Prism Keycap Tiles */}
-      <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3">
-        {visible.map((tile, i) => (
-          <motion.div
-            key={tile.name}
-            animate={{ y: i % 2 === 0 ? [-4, 4, -4] : [4, -4, 4] }}
-            transition={{
-              duration: 3.4 + (i % 4) * 0.4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            whileHover={{ scale: 1.08, y: -6 }}
-            onClick={() => playStressTap(soundEnabled)}
-            style={{
-              boxShadow:
-                "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(255,255,255,0.06), 0 12px 26px rgba(0,0,0,0.35)",
-            }}
-            className="p-3.5 rounded-2xl backdrop-blur-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/18 hover:border-amber-300/50 flex flex-col items-center justify-center gap-2 text-center cursor-pointer transition-colors"
-          >
-            {tile.icon}
-            <span className="text-[11px] font-medium text-zinc-200 truncate max-w-full">
-              {tile.name}
-            </span>
-          </motion.div>
+      {/* Breakable Prism Matrix Decks (Zero infinite per-tile motion loops for 60fps mobile scroll) */}
+      <div
+        className={`grid gap-6 ${
+          visibleDecks.length === 1
+            ? "grid-cols-1 max-w-2xl mx-auto"
+            : "grid-cols-1 lg:grid-cols-3"
+        }`}
+      >
+        {visibleDecks.map((deck) => (
+          <ShatterGlassPane
+            key={deck.id}
+            soundEnabled={soundEnabled}
+            frostLevel={deck.frostLevel}
+            accentColor={deck.accentColor}
+            hintText="Break prism case to inspect wiring"
+            className="min-h-[340px]"
+            surface={
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{deck.id}</h3>
+                    <p className="text-[11px] font-mono text-zinc-400">
+                      {deck.subtitle}
+                    </p>
+                  </div>
+                  <span
+                    className="text-[10.5px] font-mono px-2.5 py-0.5 rounded-full border shrink-0"
+                    style={{
+                      color: deck.accentColor,
+                      borderColor: `${deck.accentColor}55`,
+                      backgroundColor: `${deck.accentColor}15`,
+                    }}
+                  >
+                    {deck.tiles.length} Prisms
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {deck.tiles.map((tile) => (
+                    <div
+                      key={tile.name}
+                      className="p-2.5 rounded-xl bg-white/[0.05] border border-white/12 flex flex-col items-center justify-center gap-1.5 text-center"
+                    >
+                      {tile.icon}
+                      <span className="text-[10.5px] font-medium text-zinc-200 truncate max-w-full">
+                        {tile.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            }
+            revealed={
+              <div className="space-y-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400">
+                    {deck.id} • SYSTEM WIRING
+                  </span>
+                  <p className="text-xs font-mono text-zinc-200 mt-1">
+                    {deck.architectureLine}
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 text-xs text-zinc-300 leading-relaxed">
+                  {deck.productionProof.map((line) => (
+                    <li key={line} className="flex items-start gap-2">
+                      <span className="text-amber-400">•</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            }
+          />
         ))}
       </div>
     </div>

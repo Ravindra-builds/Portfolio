@@ -40,10 +40,14 @@ interface Shard {
   tint: string;
 }
 
+// Lighter GPU-friendly blur on narrow/mobile screens; full refraction on sm+ viewports
 const FROST_CLASSES: Record<FrostLevel, string> = {
-  heavy: "backdrop-blur-[28px] backdrop-saturate-150 bg-white/[0.065]",
-  medium: "backdrop-blur-[16px] backdrop-saturate-150 bg-white/[0.045]",
-  crystal: "backdrop-blur-[8px] backdrop-saturate-180 bg-white/[0.025]",
+  heavy:
+    "backdrop-blur-md sm:backdrop-blur-[22px] sm:backdrop-saturate-150 bg-[#0c1018]/80 sm:bg-white/[0.065]",
+  medium:
+    "backdrop-blur-sm sm:backdrop-blur-[14px] sm:backdrop-saturate-125 bg-[#0c1018]/72 sm:bg-white/[0.045]",
+  crystal:
+    "backdrop-blur-[6px] sm:backdrop-blur-[8px] sm:backdrop-saturate-150 bg-[#0c1018]/55 sm:bg-white/[0.025]",
 };
 
 export function ShatterGlassPane({
@@ -53,15 +57,15 @@ export function ShatterGlassPane({
   frostLevel = "medium",
   accentColor = "#e89a3c",
   className = "",
-  hintText = "Double-click glass to reveal internals",
+  hintText = "Tap to crack • Double-tap to shatter",
 }: ShatterGlassPaneProps) {
   const paneRef = useRef<HTMLDivElement>(null);
   const shardCanvasRef = useRef<HTMLCanvasElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
 
   const [glassState, setGlassState] = useState<"intact" | "cracked" | "broken">("intact");
   const [impact, setImpact] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [cracks, setCracks] = useState<CrackLine[]>([]);
-  const [glare, setGlare] = useState({ x: 50, y: 30, active: false });
   const [recoil, setRecoil] = useState(false);
 
   const rafRef = useRef<number>(0);
@@ -96,7 +100,6 @@ export function ShatterGlassPane({
           width: s === 1 ? 1.5 : 0.85,
         });
 
-        // Micro branch
         if (s === 2 && Math.random() > 0.35) {
           const bAngle = angle + (Math.random() > 0.5 ? 0.55 : -0.55);
           lines.push({
@@ -122,15 +125,14 @@ export function ShatterGlassPane({
     const rect = pane.getBoundingClientRect();
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Generate radial polygon shards radiating from impact point
     const shards: Shard[] = [];
     const sectors = 12;
     const rings = [0, 0.28, 0.65, 1.35];
@@ -141,8 +143,8 @@ export function ShatterGlassPane({
       const rOut = rings[rIdx + 1] * maxR;
 
       for (let s = 0; s < sectors; s++) {
-        const a1 = (s / sectors) * Math.PI * 2 + (rIdx * 0.2);
-        const a2 = ((s + 1) / sectors) * Math.PI * 2 + (rIdx * 0.2);
+        const a1 = (s / sectors) * Math.PI * 2 + rIdx * 0.2;
+        const a2 = ((s + 1) / sectors) * Math.PI * 2 + rIdx * 0.2;
         const midA = (a1 + a2) * 0.5;
 
         const pts =
@@ -186,13 +188,14 @@ export function ShatterGlassPane({
       ctx.clearRect(0, 0, w, h);
       let alive = false;
 
-      shards.forEach((sh) => {
-        if (sh.alpha <= 0.01) return;
+      for (let i = 0; i < shards.length; i++) {
+        const sh = shards[i];
+        if (sh.alpha <= 0.01) continue;
         alive = true;
 
         sh.cx += sh.vx;
         sh.cy += sh.vy;
-        sh.vy += 0.28; // gravity
+        sh.vy += 0.28;
         sh.rot += sh.vRot;
         sh.alpha *= 0.945;
 
@@ -202,9 +205,11 @@ export function ShatterGlassPane({
         ctx.globalAlpha = sh.alpha;
 
         ctx.beginPath();
-        sh.poly.forEach((pt, idx) =>
-          idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)
-        );
+        for (let j = 0; j < sh.poly.length; j++) {
+          const pt = sh.poly[j];
+          if (j === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
         ctx.closePath();
 
         ctx.fillStyle = sh.tint;
@@ -214,12 +219,14 @@ export function ShatterGlassPane({
         ctx.stroke();
 
         ctx.restore();
-      });
+      }
 
       if (alive) {
         rafRef.current = requestAnimationFrame(step);
       } else {
-        ctx.clearRect(0, 0, w, h);
+        // Release GPU canvas allocation after shatter particles settle
+        canvas.width = 0;
+        canvas.height = 0;
       }
     };
 
@@ -257,6 +264,24 @@ export function ShatterGlassPane({
     triggerFractureAt(e.clientX, e.clientY, e.detail >= 2);
   };
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch" || glassState === "broken") return;
+    const pane = paneRef.current;
+    const glareEl = glareRef.current;
+    if (!pane || !glareEl) return;
+    const rect = pane.getBoundingClientRect();
+    const gx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const gy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    glareEl.style.opacity = "1";
+    glareEl.style.background = `radial-gradient(360px circle at ${gx}% ${gy}%, rgba(255,255,255,0.16), ${accentColor}12 35%, transparent 68%)`;
+  };
+
+  const handlePointerLeave = () => {
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0.35";
+    }
+  };
+
   const handleRestore = (e: React.MouseEvent) => {
     e.stopPropagation();
     setGlassState("intact");
@@ -268,21 +293,13 @@ export function ShatterGlassPane({
     <div
       ref={paneRef}
       onClick={handlePaneClick}
-      onMouseMove={(e) => {
-        const rect = paneRef.current?.getBoundingClientRect();
-        if (!rect) return;
-        setGlare({
-          x: ((e.clientX - rect.left) / rect.width) * 100,
-          y: ((e.clientY - rect.top) / rect.height) * 100,
-          active: true,
-        });
-      }}
-      onMouseLeave={() => setGlare((g) => ({ ...g, active: false }))}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       style={{
         transform: recoil ? "scale(0.988)" : "scale(1)",
         transition: "transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1)",
       }}
-      className={`relative grid rounded-2xl overflow-hidden select-none ${
+      className={`relative grid rounded-2xl overflow-hidden select-none touch-manipulation ${
         glassState !== "broken" ? "cursor-pointer" : ""
       } ${className}`}
     >
@@ -308,14 +325,14 @@ export function ShatterGlassPane({
         <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-6">
           {revealed}
 
-          <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2">
             <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400/90 inline-flex items-center gap-1">
               <Sparkles size={11} /> Glass Broken • Internals Exposed
             </span>
             <button
               type="button"
               onClick={handleRestore}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium text-white transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw size={11} />
               <span>Restore Glass</span>
@@ -332,30 +349,31 @@ export function ShatterGlassPane({
           className={`col-start-1 row-start-1 relative z-10 rounded-2xl ${FROST_CLASSES[frostLevel]} border border-white/20 flex flex-col justify-between p-5 sm:p-6`}
           style={{
             boxShadow:
-              "inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45)",
+              "inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px rgba(0, 0, 0, 0.42)",
           }}
         >
-          {/* Subtle micro-frost SVG noise grain */}
+          {/* Lightweight diagonal optical specular sheen (zero-cost compared to SVG turbulence) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.04]"
+            className="pointer-events-none absolute inset-0"
             style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.065) 0%, transparent 45%, rgba(255,255,255,0.025) 100%)",
             }}
           />
 
-          {/* Live Specular Fresnel Glare following cursor */}
+          {/* Live Specular Fresnel Glare following desktop cursor (direct DOM update, zero re-renders) */}
           <div
+            ref={glareRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300 hidden sm:block"
             style={{
-              opacity: glare.active ? 1 : 0.35,
-              background: `radial-gradient(360px circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.16), ${accentColor}12 35%, transparent 68%)`,
+              opacity: 0.35,
+              background: `radial-gradient(360px circle at 50% 30%, rgba(255,255,255,0.16), ${accentColor}12 35%, transparent 68%)`,
             }}
           />
 
-          {/* Etched Stress Cracks SVG Overlay (after 1st click) */}
+          {/* Etched Stress Cracks SVG Overlay (after 1st tap/click) */}
           {glassState === "cracked" && (
             <svg
               aria-hidden="true"
@@ -397,7 +415,7 @@ export function ShatterGlassPane({
             <div className="pt-3 mt-3 border-t border-white/15 flex items-center justify-between gap-2 text-[10.5px] font-mono text-zinc-300/85">
               <span>
                 {glassState === "cracked"
-                  ? "Stressed! Click again to shatter"
+                  ? "Stressed! Tap again to shatter"
                   : hintText}
               </span>
               <button
